@@ -1,5 +1,7 @@
 import { useGameStore } from '../store/gameStore';
 import { TerminalLine } from './TerminalLine';
+import { SpriteCharacter } from './SpriteCharacter';
+import { ComboCounter } from './ComboCounter';
 
 export function TerminalPanel() {
   const snapshot = useGameStore(s => s.snapshot);
@@ -21,6 +23,10 @@ export function TerminalPanel() {
             visualMode={mode}
           />
         ))}
+        <div className="terminal-overlay">
+          <SpriteCharacter />
+          <ComboCounter />
+        </div>
       </div>
       <StatusBar />
     </div>
